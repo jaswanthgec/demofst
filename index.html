@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:system-ui; max-width:380px; margin:40px auto;">
+  <h2 style="color:#6d28d9;">Telco Customer Churn</h2>
+  <input id="tenure" type="number" value="2" placeholder="Tenure" /><br/><br/>
+  <input id="monthly" type="number" step="0.1" value="70.5" placeholder="Monthly Charges" /><br/><br/>
+  <input id="total" type="number" step="0.1" value="141.0" placeholder="Total Charges" /><br/><br/>
+  <select id="contract">
+    <option>Month-to-month</option>
+    <option>One year</option>
+    <option>Two year</option>
+  </select><br/><br/>
+  <button onclick="predict()" style="background:#6d28d9; color:#fff; border:none; padding:8px 16px;">Predict</button>
+  <pre id="output">Waiting...</pre>
+
+  <script>
+    async function predict() {
+      const res = await fetch("http://127.0.0.1:8000/predict", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          tenure: Number(tenure.value),
+          MonthlyCharges: Number(monthly.value),
+          TotalCharges: Number(total.value),
+          Contract: contract.value
+        })
+      });
+      output.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+  </script>
+</body>
+</html>

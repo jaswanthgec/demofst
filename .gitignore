@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+Telco-Customer-Churn.csv
+mlflow.db
+mlruns/
